@@ -5,7 +5,7 @@ function checkIssue(d){const e=[],t=(k,c)=>{if(!c)e.push(k)};if(!d||typeof d!='o
 const c=d.cover||{},m=d.money||{},w=d.world||{},k=d.know||{},s=d.story||{},j=d.work||{},n=d.en||{},p=d.puzzle||{};
 t('date',/^\d{4}-\d\d-\d\d$/.test(d.date));
 t('cover.title 8-60',S(c.title,8,60));t('cover.sub 10-140',S(c.sub,10,140));t('cover.paras 3x40-330',L(c.paras,3,40,330));t('cover.line 10-130',S(c.line,10,130));t('cover.src',S(c.src,3,160));t('cover.big 1-9',S(c.big,1,9));t('cover.bigLabel 4-45',S(c.bigLabel,4,45));
-t('money.term 2-24',S(m.term,2,24));t('money.sub',S(m.sub,10,140));t('money.paras 2',L(m.paras,2,40,330));t('money.quote',S(m.quote,10,120));t('money.src',src(m.src));
+t('money.term 2-24',S(m.term,2,24));t('money.sub',S(m.sub,10,140));t('money.paras 2x40-420',L(m.paras,2,40,420));t('money.paras: needs one concrete everyday example with numbers in shekels, so a reader who never heard the term understands it',Array.isArray(m.paras)&&/\d[\d,.]*\s*(שקל|שקלים|₪|ש״ח)/.test(m.paras.join(' ')));t('money.quote',S(m.quote,10,120));t('money.src',src(m.src));
 t('world.title 8-60',S(w.title,8,60));t('world.sub',S(w.sub,10,150));t('world.paras 2',L(w.paras,2,40,330));t('world.line',S(w.line,10,130));t('world.src',S(w.src,3,160));
 t('know.q 8-60',S(k.q,8,60));t('know.a: 260-650 chars, two paragraphs separated by \\n (the answer, then a surprising expansion)',S(k.a,260,650)&&k.a.split('\n').length==2);t('know.src',S(k.src,3,160));
 t('story.title 8-60',S(s.title,8,60));t('story.sub',S(s.sub,10,150));t('story.paras 3',L(s.paras,3,40,330));t('story.line',S(s.line,10,130));t('story.src',S(s.src,3,160));
