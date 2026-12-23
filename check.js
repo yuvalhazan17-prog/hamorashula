@@ -16,8 +16,14 @@ t('line, insight, bigLabel: no digits (the handwriting font draws them badly), w
 return e}
 function checkFresh(d){const e=[],t=(k,c)=>{if(!c)e.push(k)};if(!d||typeof d!='object')return['not an object'];const r=d.rates,w=d.weather;t('date',/^\d{4}-\d\d-\d\d$/.test(d.date));
 if(r!=null)t('rates',r.usd>2&&r.usd<6&&r.eur>2&&r.eur<7&&r.boi>=0&&r.boi<15&&/^\d{4}-\d\d-\d\d$/.test(r.asof));
+if(r!=null){const n=(Date.parse(d.date)-Date.parse(r.asof))/864e5;t('rates.asof: must be 1-6 days before the issue date',n>=1&&n<=6)}
 if(w!=null)t('weather',Array.isArray(w)&&w.length>0&&w.length<5&&w.every(x=>S(x.city,2,14)&&x.min>-15&&x.max<52&&x.min<=x.max&&S(x.sky,2,20)));
 if(d.today!=null)t('today 8-140',S(d.today,8,140));t('nothing in it',r||w||d.today);return e}
 g.checkIssue=checkIssue;g.checkFresh=checkFresh;
-if(typeof module!='undefined'&&typeof require!='undefined'&&require.main===module){const f=process.argv[2],d=JSON.parse(require('fs').readFileSync(f,'utf8')),e=d.cover||d.puzzle?checkIssue(d):checkFresh(d);console.log(e.length?'BAD: '+e.join(' | '):'OK');process.exit(e.length?1:0)}
+if(typeof module!='undefined'&&typeof require!='undefined'&&require.main===module){const fs=require('fs'),P=require('path'),f=process.argv[2],d=JSON.parse(fs.readFileSync(f,'utf8')),I=!!(d.cover||d.puzzle),e=I?checkIssue(d):checkFresh(d),W=[];
+if(!I&&d.rates){const D=P.dirname(f),o=fs.readdirSync(D).filter(x=>/^\d{4}-\d\d-\d\d\.json$/.test(x)&&x.slice(0,10)<d.date).sort().pop(),q=o&&JSON.parse(fs.readFileSync(P.join(D,o),'utf8')).rates;
+if(q){for(const k of['usd','eur'])if(Math.abs(d.rates[k]/q[k]-1)>.03)W.push(k+' moved more than 3% since '+o+' ('+q[k]+' to '+d.rates[k]+')');if(d.rates.boi!=q.boi)W.push('interest changed since '+o+' ('+q.boi+' to '+d.rates.boi+')')}
+const y=new Date(Date.parse(d.date)-864e5);while([0,6].includes(y.getUTCDay()))y.setUTCDate(y.getUTCDate()-1);if(d.rates.asof<y.toISOString().slice(0,10))W.push('rates are older than the last business day '+y.toISOString().slice(0,10)+' ('+d.rates.asof+')')}
+if(W.length)console.log('VERIFY with a second source before publishing: '+W.join(' | '));
+console.log(e.length?'BAD: '+e.join(' | '):'OK');process.exit(e.length?1:0)}
 })(typeof window!='undefined'?window:globalThis);
