@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>המורה שולה | העיתון שמלמד את מה שלא לימדו אותנו</title>
+<script>if(location.protocol=='http:'&&/(^|\.)hamorashula\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
 <link rel="canonical" href="https://hamorashula.com/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"המורה שולה","alternateName":["עיתון המורה שולה","hamorashula"],"url":"https://hamorashula.com/","inLanguage":"he","description":"עיתון יומי קצר בעברית שמלמד את מה שלא לימדו אותנו"}</script>
 <meta name="description" content="המורה שולה: עיתון יומי קצר בעברית: כסף, עסקים, איך המדינה עובדת, סיפור אמיתי ומשחקים. כל יום גיליון חדש.">
@@ -130,7 +131,7 @@ html{overflow:hidden}body{position:fixed;inset:0;width:100%;overflow:hidden;over
 body{font-variant-numeric:lining-nums}@media(max-width:350px){.rt b{font-size:20px}}
 .wa{display:block;box-sizing:border-box;text-align:center;border:2px solid #17493c;color:#17493c;font-weight:700;font-size:18px;padding:11px 14px;margin:16px 0;text-decoration:none}.wa:active{background:#17493c;color:#fff}
 .od{display:none}
-@media(min-width:1000px) and (min-height:560px){
+@media(min-width:760px) and (min-height:480px){
 #st{max-width:min(1280px,95vw);height:calc(100dvh - 76px);margin-top:18px}#st.fl{perspective:2600px}
 nav{max-width:min(1280px,95vw)}nav #no{font-size:17px}
 .pg{--x:38px;padding:14px var(--x) 34px;scrollbar-width:thin;scrollbar-color:#b9c2b8 transparent;font-size:19px}.pg::-webkit-scrollbar{display:block;width:8px}.pg::-webkit-scrollbar-thumb{background:#c3cbc2;border-radius:4px}
@@ -147,6 +148,7 @@ nav{max-width:min(1280px,95vw)}nav #no{font-size:17px}
 .p0 .tz{margin:14px 0 0;padding:12px 16px 4px;border-bottom-width:7px}.p0 .tz button{padding:7px 0;font-size:17px}.p0 .tz i{font-size:28px}
 .rt2 h2,.lt2 h2{font-size:46px}.wa{cursor:pointer}.wa:hover{background:var(--gr);color:#fff}nav button:hover:not(:disabled){filter:brightness(1.12)}
 }
+@media(min-width:760px) and (max-width:1099px) and (min-height:480px){#st,nav{max-width:97vw}.pg{--x:22px;font-size:18px}.pg.p0{padding:16px 28px 24px}.cv{grid-template-columns:minmax(0,1fr) 246px;gap:0 20px}.sd{padding-right:20px}.ma{display:block}.ma .big{font-size:min(5.6vw,54px)}.p0 .rt b{font-size:18px}.p0 .rt{font-size:13px;padding-inline:0}.rt2 h2,.lt2 h2{font-size:38px}#st{margin-top:12px;height:calc(100dvh - 70px)}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f3f5f0"/><circle cx="2.5" cy="2.5" r="1.6" fill="#191a1c"/></pattern><pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r=".8" fill="#14171a"/></pattern><g id="shu"><g stroke-linecap="round" stroke-linejoin="round">
 <path d="M262 250c0-46 18-66 58-68 42 1 62 22 64 68z" fill="#d91f2b"/>
@@ -250,7 +252,7 @@ $('st').innerHTML=L.map((x,i)=>`<section class="pg ${i?i%2?'rt2':'lt2':'p0'}" ta
 const sp=$('sp');if(!('speechSynthesis'in window))sp.remove();else sp.onclick=()=>{const u=new SpeechSynthesisUtterance(SAY[0]);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};
 $('jb').onclick=e=>{const p=document.createElement('p');p.className='pu';p.textContent=JJ[1];e.target.replaceWith(p)};
 $('st').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));tick()}
-const DK=matchMedia('(min-width:1000px) and (min-height:560px)'),vw=n=>!DK.matches||!n?[n]:n%2?[n,n+1]:[n-1,n];
+const DK=matchMedia('(min-width:760px) and (min-height:480px)'),vw=n=>!DK.matches||!n?[n]:n%2?[n,n+1]:[n-1,n];
 function show(){const V=vw(c);c=V[0];P.forEach((p,i)=>{p.classList.remove('un','out','in','on','tp');if(V.includes(i))p.classList.add('on')});nav()}
 DK.addEventListener('change',()=>{if(P&&!busy)show()});
 function go(n){if(n<0||n>=P.length||busy)return;if(DK.matches)return spread(n);if(n==c)return;busy=1;$('st').classList.add('fl');const a=P[c],b=P[n],f=n>c;b.scrollTop=0;if(f){b.classList.add('un');a.classList.replace('on','out')}else{a.classList.replace('on','un');b.classList.add('in')}
