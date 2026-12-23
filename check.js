@@ -1,0 +1,23 @@
+/* Checks one newspaper issue. Used by the page before it shows an issue, and by the editor agent (node check.js file.json). */
+(function(g){
+const S=(v,a,b)=>typeof v=='string'&&v.trim().length>=a&&v.length<=b&&!/[<>]|undefined|\[object/.test(v),L=(v,n,a,b)=>Array.isArray(v)&&v.length==n&&v.every(x=>S(x,a,b)),src=v=>v===''||S(v,3,160);
+function checkIssue(d){const e=[],t=(k,c)=>{if(!c)e.push(k)};if(!d||typeof d!='object')return['not an object'];
+const c=d.cover||{},m=d.money||{},w=d.world||{},k=d.know||{},s=d.story||{},j=d.work||{},n=d.en||{},p=d.puzzle||{};
+t('date',/^\d{4}-\d\d-\d\d$/.test(d.date));
+t('cover.title 8-60',S(c.title,8,60));t('cover.sub 10-140',S(c.sub,10,140));t('cover.paras 3x40-330',L(c.paras,3,40,330));t('cover.line 10-130',S(c.line,10,130));t('cover.src',S(c.src,3,160));t('cover.big 1-9',S(c.big,1,9));t('cover.bigLabel 4-45',S(c.bigLabel,4,45));
+t('money.term 2-24',S(m.term,2,24));t('money.sub',S(m.sub,10,140));t('money.paras 2',L(m.paras,2,40,330));t('money.quote',S(m.quote,10,120));t('money.src',src(m.src));
+t('world.title 8-60',S(w.title,8,60));t('world.sub',S(w.sub,10,150));t('world.paras 2',L(w.paras,2,40,330));t('world.line',S(w.line,10,130));t('world.src',S(w.src,3,160));
+t('know.q 8-60',S(k.q,8,60));t('know.a: 260-650 chars, two paragraphs separated by \\n (the answer, then a surprising expansion)',S(k.a,260,650)&&k.a.split('\n').length==2);t('know.src',S(k.src,3,160));
+t('story.title 8-60',S(s.title,8,60));t('story.sub',S(s.sub,10,150));t('story.paras 3',L(s.paras,3,40,330));t('story.line',S(s.line,10,130));t('story.src',S(s.src,3,160));
+t('work.term 2-24',S(j.term,2,24));t('work.sub',S(j.sub,10,140));t('work.paras 2',L(j.paras,2,40,330));t('work.insight',S(j.insight,15,190));t('work.office',Array.isArray(j.office)&&S(j.office[0],2,24)&&S(j.office[1],8,120));t('work.src',src(j.src));
+t('en.word',/^[A-Za-z' -]{3,16}$/.test(n.word||''));t('en.say',S(n.say,2,24));t('en.he',S(n.he,2,50));t('en.ex',S(n.ex,10,90)&&!/[\u05d0-\u05ea]/.test(n.ex));t('en.exHe',S(n.exHe,5,100));t('en.origin',S(n.origin,15,170));
+t('did 15-150',S(d.did,15,150));t('joke',Array.isArray(d.joke)&&S(d.joke[0],6,80)&&S(d.joke[1],2,80));
+t('puzzle.theme',S(p.theme,2,24));t('puzzle.words: 7 different, 3-7 Hebrew letters',Array.isArray(p.words)&&p.words.length==7&&new Set(p.words).size==7&&p.words.every(x=>/^[\u05d0-\u05ea]{3,7}$/.test(x)));
+return e}
+function checkFresh(d){const e=[],t=(k,c)=>{if(!c)e.push(k)};if(!d||typeof d!='object')return['not an object'];const r=d.rates,w=d.weather;t('date',/^\d{4}-\d\d-\d\d$/.test(d.date));
+if(r!=null)t('rates',r.usd>2&&r.usd<6&&r.eur>2&&r.eur<7&&r.boi>=0&&r.boi<15&&/^\d{4}-\d\d-\d\d$/.test(r.asof));
+if(w!=null)t('weather',Array.isArray(w)&&w.length>0&&w.length<5&&w.every(x=>S(x.city,2,14)&&x.min>-15&&x.max<52&&x.min<=x.max&&S(x.sky,2,20)));
+if(d.today!=null)t('today 8-140',S(d.today,8,140));t('nothing in it',r||w||d.today);return e}
+g.checkIssue=checkIssue;g.checkFresh=checkFresh;
+if(typeof module!='undefined'&&typeof require!='undefined'&&require.main===module){const f=process.argv[2],d=JSON.parse(require('fs').readFileSync(f,'utf8')),e=d.cover||d.puzzle?checkIssue(d):checkFresh(d);console.log(e.length?'BAD: '+e.join(' | '):'OK');process.exit(e.length?1:0)}
+})(typeof window!='undefined'?window:globalThis);
