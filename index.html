@@ -5,7 +5,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"המורה שולה","alternateName":["עיתון המורה שולה","hamorashula"],"url":"https://hamorashula.com/","inLanguage":"he","description":"עיתון יומי קצר בעברית שמלמד את מה שלא לימדו אותנו"}</script>
 <meta name="description" content="המורה שולה: עיתון יומי קצר בעברית: כסף, עסקים, איך המדינה עובדת, סיפור אמיתי ומשחקים. כל יום גיליון חדש.">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="המורה שולה"><meta name="theme-color" content="#17493c">
-<meta property="og:type" content="website"><meta property="og:url" content="https://hamorashula.com/"><meta property="og:title" content="המורה שולה"><meta property="og:description" content="העיתון שמלמד את מה שלא לימדו אותנו"><meta property="og:image" content="https://hamorashula.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="he_IL"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hamorashula.com/"><meta property="og:title" content="המורה שולה"><meta property="og:description" content="העיתון שמלמד את מה שלא לימדו אותנו"><meta property="og:image" content="https://hamorashula.com/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="he_IL"><script data-goatcounter="https://hamorashula.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="המורה שולה: העיתון שמלמד את מה שלא לימדו אותנו. עיתון יומי בעברית בסגנון של פעם, שמדפדפים בו באצבע ונגמר בזמן של כוס קפה. כל יום גיליון חדש: שער, מושג בכסף, מדיני, ידע כללי, סיפור, תשבץ, סודוקו, תפזורת ומילה באנגלית. Daily Hebrew newspaper app with puzzles and explainers.">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -263,7 +264,8 @@ const sp=$('sp');if(!('speechSynthesis'in window))sp.remove();else sp.onclick=()
 $('jb').onclick=e=>{const p=document.createElement('p');p.className='pu';p.textContent=JJ[1];e.target.replaceWith(p)};
 $('st').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));tick()}
 function go(n){if(n<0||n>=P.length||n==c||busy)return;busy=1;const a=P[c],b=P[n],f=n>c;b.scrollTop=0;if(f){b.classList.add('un');a.classList.replace('on','out')}else{a.classList.replace('on','un');b.classList.add('in')}
- let d=0;const done=()=>{if(d++)return;P.forEach(p=>p.classList.remove('un','out','in','on'));b.classList.add('on');b.focus({preventScroll:true});busy=0};(f?a:b).addEventListener('animationend',done,{once:true});setTimeout(done,700);c=n;nav()}
+ let d=0;const done=()=>{if(d++)return;P.forEach(p=>p.classList.remove('un','out','in','on'));b.classList.add('on');b.focus({preventScroll:true});busy=0};(f?a:b).addEventListener('animationend',done,{once:true});setTimeout(done,700);c=n;nav();seen(n)}
+const SN=new Set;function seen(n){if(!n||SN.has(n)||!window.goatcounter?.count)return;SN.add(n);const t=P[n].getAttribute('aria-label'),z=n==P.length-1?'סיימו את העיתון':`הגיעו לעמוד ${n+1}: ${t}`;goatcounter.count({path:z,title:z,event:true})}
 function nav(){$('no').textContent='עמוד '+(c+1)+' מתוך '+P.length;$('pv').disabled=!c;$('nx').disabled=c==P.length-1}
 $('nx').onclick=()=>go(c+1);$('pv').onclick=()=>go(c-1);let x0,y0;$('st').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 $('st').addEventListener('touchend',e=>{const t=e.changedTouches[0],x=t.clientX-x0,y=t.clientY-y0;if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))go(c+(x>0?1:-1))},{passive:true});
