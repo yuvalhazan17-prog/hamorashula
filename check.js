@@ -12,7 +12,7 @@ t('story.title 8-60',S(s.title,8,60));t('story.sub',S(s.sub,10,150));t('story.pa
 t('work.term 2-24',S(j.term,2,24));t('work.sub',S(j.sub,10,140));t('work.paras 2x120-560',L(j.paras,2,120,560));t('work.insight',S(j.insight,15,190));t('work.office',Array.isArray(j.office)&&S(j.office[0],2,24)&&S(j.office[1],8,120));t('work.src',src(j.src));
 t('en.word',/^[A-Za-z' -]{3,16}$/.test(n.word||''));t('en.say',S(n.say,2,24));t('en.he',S(n.he,2,50));t('en.ex',S(n.ex,10,90)&&!/[\u05d0-\u05ea]/.test(n.ex));t('en.exHe',S(n.exHe,5,100));t('en.origin',S(n.origin,15,170));
 t('did 15-150',S(d.did,15,150));t('joke',Array.isArray(d.joke)&&S(d.joke[0],6,80)&&S(d.joke[1],2,80));
-t('puzzle.theme',S(p.theme,2,24));t('puzzle.words: 7 different, 3-7 Hebrew letters',Array.isArray(p.words)&&p.words.length==7&&new Set(p.words).size==7&&p.words.every(x=>/^[\u05d0-\u05ea]{3,7}$/.test(x)));
+t('line, insight, bigLabel: no digits (the handwriting font draws them badly), write numbers in words; one plain sentence that states the main point',[c.line,c.bigLabel,w.line,s.line,j.insight].every(x=>!/[0-9]/.test(x||'')));t('puzzle.theme',S(p.theme,2,24));t('puzzle.words: 7 different, 3-7 Hebrew letters',Array.isArray(p.words)&&p.words.length==7&&new Set(p.words).size==7&&p.words.every(x=>/^[\u05d0-\u05ea]{3,7}$/.test(x)));
 return e}
 function checkFresh(d){const e=[],t=(k,c)=>{if(!c)e.push(k)};if(!d||typeof d!='object')return['not an object'];const r=d.rates,w=d.weather;t('date',/^\d{4}-\d\d-\d\d$/.test(d.date));
 if(r!=null)t('rates',r.usd>2&&r.usd<6&&r.eur>2&&r.eur<7&&r.boi>=0&&r.boi<15&&/^\d{4}-\d\d-\d\d$/.test(r.asof));
